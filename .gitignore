@@ -1,0 +1,10 @@
+
+.env.mysql
+backend/.env
+
+node_modules/
+dist/
+coverage/
+.scannerwork/
+.env
+*.log
