@@ -52,10 +52,10 @@ pipeline {
                     docker build -t blogreact-frontend:latest frontend
                 '''
             }
+      
         }
-    }
 
-                  stage('Trivy Security Scan') {
+        stage('Trivy Security Scan') {
             steps {
                 sh '''
                     docker run --rm \
@@ -67,7 +67,10 @@ pipeline {
                     aquasec/trivy:0.77.0 image --exit-code 1 --severity HIGH,CRITICAL blogreact-frontend:latest
                 '''
             }
-        } post {
+        }
+    }
+
+    post {
         always {
             echo 'BlogReact CI/CD pipeline execution completed.'
         }
