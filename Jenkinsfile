@@ -55,7 +55,19 @@ pipeline {
         }
     }
 
-    post {
+                  stage('Trivy Security Scan') {
+            steps {
+                sh '''
+                    docker run --rm \
+                    -v /var/run/docker.sock:/var/run/docker.sock \
+                    aquasec/trivy:0.77.0 image --exit-code 1 --severity HIGH,CRITICAL blogreact-backend:latest
+
+                    docker run --rm \
+                    -v /var/run/docker.sock:/var/run/docker.sock \
+                    aquasec/trivy:0.77.0 image --exit-code 1 --severity HIGH,CRITICAL blogreact-frontend:latest
+                '''
+            }
+        } post {
         always {
             echo 'BlogReact CI/CD pipeline execution completed.'
         }
